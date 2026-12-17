@@ -26,7 +26,7 @@ def get_parameter(name):
     )
     return response['Parameter']['Value']
 
-SECRET_KEY = get_parameter('/django/SECRET_KEY')
+SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 
 DEBUG = False
 
