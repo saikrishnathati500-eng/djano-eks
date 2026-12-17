@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: django-dep
+  namespace: ecommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: django-app
+  template:
+    metadata:
+      labels:
+        app: django-app
+    spec:
+      containers:
+        - name: django-cont
+          image: saikrisnaskt/django-registration:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8000
+              
+         envFrom:
+           - secretRef:
+               name: postgres-secret
+
+         command: ["/bin/sh", "-c"]
+
+         args:
+           - |
+             python manage.py migrate &&
+             exec gunicorn --bind 0.0.0.0:8000 --workers 3 myproject.wsgi:application
