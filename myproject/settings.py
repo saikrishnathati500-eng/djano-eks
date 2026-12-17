@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
-#import boto3
+import boto3
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
