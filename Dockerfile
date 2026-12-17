@@ -17,7 +17,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Collect static files
-RUN python manage.py collectstatic --noinput
+RUN DJANGO_SECRET_KEY=build-only-placeholder \
+    python manage.py collectstatic --noinput
 
 # Django/Gunicorn port
 EXPOSE 8000
